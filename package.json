@@ -1,0 +1,34 @@
+{
+  "name": "skillbridge-ai",
+  "version": "1.0.0",
+  "description": "SkillBridge AI is a scalable cloud-native platform where users can learn skills, complete challenges, build portfolios, earn rewards, and eventually get freelance projects.",
+  "workspaces": [
+    "api-gateway",
+    "services/*",
+    "frontend"
+  ],
+  "scripts": {
+    "install-all": "npm install",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently \"npm run dev -w api-gateway\" \"npm run dev -w services/auth-service\" \"npm run dev -w services/user-service\" \"npm run dev -w services/challenge-service\" \"npm run dev -w services/wallet-service\"",
+    "start": "concurrently \"npm start -w api-gateway\" \"npm start -w services/auth-service\" \"npm start -w services/user-service\" \"npm start -w services/challenge-service\"  \"npm start -w services/wallet-service\"",
+    "build": "npm run build --workspaces"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iramzeba/skillbridge-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/iramzeba/skillbridge-ai/issues"
+  },
+  "homepage": "https://github.com/iramzeba/skillbridge-ai#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.14"
+  }
+ 
+}
