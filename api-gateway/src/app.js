@@ -6,23 +6,29 @@ const  helmet  = require('helmet')
 const morgan = require('morgan')
 const PORT = process.env.PORT
 const limiter = require('./middleware/rateLimiter')
-
+const cookieParser = require('cookie-parser');
 const errmiddleware = require('./middleware/error.middleware')
 const routes = require('./routes/index')
 
 
 const app = express()
+app.use(cookieParser()); 
+//app.use(express.json())
 // MIDDLEWARE
 app.use(cors({
-   origin:'*',
-   credentials:true
-}))
+  origin: "http://localhost:5173",
+  credentials: true,
+}));
+
+
+
+
 app.use(helmet({
     crossOriginResourcePolicy:false,
     crossOriginEmbedderPolicy:false
 }))
 app.use(morgan('dev'))
-//app.use(express.json())
+
 app.use(limiter)
 app.use((req, res, next) => {
     console.log(`Gateway received a ${req.method} request to: ${req.url}`);

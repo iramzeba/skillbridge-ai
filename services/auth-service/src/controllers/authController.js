@@ -66,16 +66,44 @@ if(!isMatch){
     })
 }
 const token = generateToken(findUser)
-res.status(200).json({
+const isProduction = process.env.NODE_ENV === 'production';
+//store cookie
+res.cookie('token',token,{
+httpOnly:true,
+ sameSite: "lax",
+  secure: false,
+ 
+})
+
+ res.status(200).json({
     success:true,
-    token,
+  //  token,
    id: findUser._id,
    role:findUser.role,
    email:findUser.email,
    name:findUser.name
 })
     }catch(error){
- res.status(500).json({
+ return res.status(500).json({
+            success:false,
+            message:error.message
+        })
+    }
+}
+
+const logout = async(req,res)=>{
+    try {
+        res.clearCookie('token',{
+            httpOnly:true,
+ sameSite: "lax",
+  secure: false,
+        })
+       return res.status(200).json({
+        success:true,
+        message:'Successfully logout'
+        })
+    } catch (error) {
+        return res.status(500).json({
             success:false,
             message:error.message
         })
@@ -84,5 +112,6 @@ res.status(200).json({
 
 module.exports={
     register,
-    login
+    login,
+    logout
 }

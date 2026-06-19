@@ -1,6 +1,7 @@
 const User = require('../models/UserProfile');
 
 const getAllUsers = async(req,res)=>{
+  
     try {
         const profile = await User.find();
          if(!profile){

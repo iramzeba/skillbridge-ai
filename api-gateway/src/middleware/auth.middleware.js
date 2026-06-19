@@ -3,7 +3,8 @@ const jwt = require('jsonwebtoken');
 const authenticate = async (req, res, next) => {
     // 💡 Moved out of try/catch to ensure it ALWAYS prints, regardless of token issues!
     console.log("🎯 Entering Authenticate Middleware for URL:", req.originalUrl);
-    
+      console.log("cookie header:", req.headers.cookie);
+console.log("parsed cookies:", req.cookies);
     try {
         const publicRoutes = [
             '/api/auth/login',
@@ -16,27 +17,26 @@ const authenticate = async (req, res, next) => {
             return next();
         }
 
-        const authHeader = req.headers.authorization;
-        if (!authHeader) {
-            console.log("❌ Authentication failed: Missing authorization header");
-            return res.status(401).json({
-                success: false,
-                message: 'Unauthorized: No token provided'
-            });
-        }
+      let token = null
 
-        // Fix parsing strategy to support varying header space syntax cleanly
-        const parts = authHeader.split(' ');
-        if (parts.length !== 2 || parts[0] !== 'Bearer') {
-            console.log("❌ Authentication failed: Token layout must be 'Bearer <token>'");
-            return res.status(401).json({
-                success: false,
-                message: 'Invalid token format'
-            });
+        if (req.headers.authorization?.startsWith("Bearer")) {
+            token = req.headers.authorization.split(" ")[1]
+            
+           
+        }else if(req.cookies?.token){
+            token = req.cookies.token
         }
+if(!token){
+  console.log("❌ No token found in request");
+  return res.status(401).json({
+    success:false,
+    message:"Unauthorized: No token provided"
+  })
+}
+       
 
-        const validToken = parts[1];
-        const decoded = jwt.verify(validToken, process.env.JWT_SECRET);
+    
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         
         req.user = decoded;
        
